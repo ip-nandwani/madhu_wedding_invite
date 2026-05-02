@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --rose: #C9A0A0;
+  --blush: #F2D7D5;
+  --gold: #C5A55A;
+  --ivory: #FDF8F4;
+  --charcoal: #2D2926;
+  --brown: #3C2F2F;
+  --cream: #FAF3EB;
+  --sage: #A8B5A2;
+  --lavender: #C3B1D6;
+  --blush-light: #FFF5F3;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-rose: var(--rose);
+  --color-blush: var(--blush);
+  --color-gold: var(--gold);
+  --color-ivory: var(--ivory);
+  --color-charcoal: var(--charcoal);
+  --color-brown: var(--brown);
+  --color-cream: var(--cream);
+  --color-sage: var(--sage);
+  --color-lavender: var(--lavender);
+  --color-blush-light: var(--blush-light);
+  --font-heading: var(--font-cormorant);
+  --font-body: var(--font-poppins);
+  --font-script: var(--font-great-vibes);
+  --font-hindi: var(--font-tiro);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ivory);
+  color: var(--brown);
+  font-family: var(--font-poppins), sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--blush);
+  color: var(--brown);
+}
+
+/* Gold text effects */
+.gold-gradient {
+  background: linear-gradient(135deg, #C5A55A 0%, #E8D5A3 40%, #C5A55A 60%, #A08840 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-shimmer {
+  background: linear-gradient(90deg, #C5A55A 0%, #E8D5A3 25%, #C5A55A 50%, #E8D5A3 75%, #C5A55A 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 30s linear infinite;
+}
+
+/* Divider */
+.section-divider {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto;
+}
+
+/* Backgrounds */
+.watercolor-bg {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(242, 215, 213, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(168, 181, 162, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(195, 177, 214, 0.3) 0%, transparent 50%),
+    var(--ivory);
+}
+
+/* Glass cards */
+.glass-card {
+  background: rgba(253, 248, 244, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 165, 90, 0.15);
+}
+
+/* 3D Scroll Depth System */
+.scroll-perspective {
+  perspective: 1200px;
+  perspective-origin: center center;
+}
+
+.depth-section {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
