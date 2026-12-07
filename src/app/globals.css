@@ -152,6 +152,33 @@ body::-webkit-scrollbar {
   will-change: auto;
 }
 
+.invitation-scroll-snap {
+  height: 100svh;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+
+.invitation-scroll-snap::-webkit-scrollbar {
+  display: none;
+}
+
+.screen-section {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+.screen-section > section,
+.screen-section > footer {
+  width: 100%;
+  min-height: 100svh;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -101,7 +101,7 @@ type DayData = {
 
 const DAYS: DayData[] = [
   {
-    label: "Celebration One",
+    label: "",
     date: "Monday, 28th December 2026",
     city: "Bhandari Farms & Resort",
     events: [

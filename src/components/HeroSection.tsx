@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 function MandalaPattern() {
@@ -57,27 +56,6 @@ function MandalaPattern() {
   );
 }
 
-function useCountdown(targetDate: Date) {
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-
-  useEffect(() => {
-    const calculate = () => {
-      const diff = Math.max(0, targetDate.getTime() - Date.now());
-      setTimeLeft({
-        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((diff / (1000 * 60)) % 60),
-        seconds: Math.floor((diff / 1000) % 60),
-      });
-    };
-    calculate();
-    const id = setInterval(calculate, 1000);
-    return () => clearInterval(id);
-  }, [targetDate]);
-
-  return timeLeft;
-}
-
 const charVariants = {
   hidden: { opacity: 0, y: 40 },
   visible: (i: number) => ({
@@ -108,18 +86,7 @@ function StaggeredText({ text, className }: { text: string; className?: string }
   );
 }
 
-const weddingDate = new Date("2026-12-29T14:00:00+05:30");
-
 export default function HeroSection() {
-  const { days, hours, minutes, seconds } = useCountdown(weddingDate);
-
-  const countdownUnits = [
-    { label: "Days", value: days },
-    { label: "Hours", value: hours },
-    { label: "Minutes", value: minutes },
-    { label: "Seconds", value: seconds },
-  ];
-
   return (
     <section
       className="watercolor-bg"
@@ -172,7 +139,6 @@ export default function HeroSection() {
         <motion.div
           style={{
             maxWidth: 520,
-            marginBottom: 36,
             fontFamily: "var(--font-poppins), sans-serif",
           }}
           initial={{ opacity: 0, y: 20 }}
@@ -239,58 +205,6 @@ export default function HeroSection() {
             Joyfully invite you to celebrate our wedding.<br />
             Your presence and duas mean the world to us.
           </p>
-        </motion.div>
-
-        {/* Countdown */}
-        <motion.div
-          style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 16, marginBottom: 20 }}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-        >
-          {countdownUnits.map((unit) => (
-            <div
-              key={unit.label}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                minWidth: 68,
-                padding: "14px 16px 10px",
-                borderRadius: 12,
-                background: "rgba(253, 248, 244, 0.7)",
-                backdropFilter: "blur(8px)",
-                border: "1px solid rgba(197, 165, 90, 0.2)",
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: "var(--font-cormorant), serif",
-                  fontSize: "2rem",
-                  fontWeight: 600,
-                  color: "var(--gold)",
-                  lineHeight: 1,
-                  fontVariantNumeric: "tabular-nums",
-                }}
-              >
-                {String(unit.value).padStart(2, "0")}
-              </span>
-              <span
-                style={{
-                  marginTop: 4,
-                  fontSize: "0.6rem",
-                  fontWeight: 500,
-                  letterSpacing: 2,
-                  textTransform: "uppercase",
-                  color: "var(--rose)",
-                  fontFamily: "var(--font-lora), serif",
-                }}
-              >
-                {unit.label}
-              </span>
-            </div>
-          ))}
         </motion.div>
       </div>
 
