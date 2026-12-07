@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { startAmbientAudio } from "@/lib/ambientAudio";
 import Image from "next/image";
 import monogramImage from "@/app/Elegant Maroon Hindi-English Monogram with Lotus Accents.png";
+import coupleCaricature from "@/app/Gemini_Generated_Image_g9hfymg9hfymg9hf.png";
 
 interface EnvelopePreloaderProps {
   onComplete: () => void;
@@ -240,14 +241,14 @@ export default function EnvelopePreloader({ onComplete }: EnvelopePreloaderProps
               {/* Card rising from envelope */}
               <motion.div
                 initial={{ opacity: 0, y: 30, scale: 0.96 }}
-                animate={isOpened ? { opacity: 1, y: -120, scale: 1 } : { opacity: 0, y: 30, scale: 0.96 }}
+                animate={isOpened ? { opacity: 1, y: -136, scale: 1 } : { opacity: 0, y: 30, scale: 0.96 }}
                 transition={{ duration: 1.2, delay: isOpened ? 0.7 : 0, ease: [0.22, 1, 0.36, 1] }}
                 style={{
                   position: "absolute",
                   top: 16,
-                  left: 8,
-                  right: 8,
-                  height: 210,
+                  left: 4,
+                  right: 4,
+                  height: 238,
                   background: "linear-gradient(170deg, #FFFDF8 0%, #F8F1DF 72%, #F2E4C1 100%)",
                   borderRadius: 10,
                   border: "none",
@@ -287,7 +288,7 @@ export default function EnvelopePreloader({ onComplete }: EnvelopePreloaderProps
                   style={{
                     marginTop: 4,
                     fontFamily: "var(--font-pinyon), cursive",
-                    fontSize: 30,
+                    fontSize: 34,
                     color: "#26385F",
                     lineHeight: 1,
                     textAlign: "center",
@@ -296,41 +297,22 @@ export default function EnvelopePreloader({ onComplete }: EnvelopePreloaderProps
                   Madhu <span style={{ color: "var(--gold)", fontSize: 20 }}>&amp;</span> Surendra
                 </div>
 
-                <svg
-                  viewBox="0 0 180 76"
-                  width="180"
-                  height="76"
-                  aria-label="Illustration of Madhu and Surendra"
-                  style={{ marginTop: 2, flexShrink: 0 }}
-                >
-                  <ellipse cx="90" cy="70" rx="64" ry="5" fill="#C5A55A" opacity="0.12" />
-
-                  {/* Bride */}
-                  <path d="M49 66c-5-18-1-33 12-39 13-6 27 2 29 17l5 22z" fill="#D8C5A1" />
-                  <circle cx="69" cy="24" r="10" fill="#A66A4A" />
-                  <path d="M58 23c1-12 9-16 16-12 6 3 8 10 6 17-3-5-7-9-12-10-4 4-7 6-10 5z" fill="#17233F" />
-                  <path d="M58 21c-4 9-2 17 4 22" fill="none" stroke="#17233F" strokeWidth="5" strokeLinecap="round" />
-                  <path d="M69 30c2 2 5 2 7 0" fill="none" stroke="#4A2E26" strokeWidth="0.8" strokeLinecap="round" />
-                  <circle cx="66" cy="24" r="0.8" fill="#17233F" />
-                  <circle cx="73" cy="24" r="0.8" fill="#17233F" />
-                  <path d="M68 38c-5 4-10 9-12 17M72 38c5 4 9 9 11 17" fill="none" stroke="#A66A4A" strokeWidth="2.2" />
-                  <path d="M50 55c10-5 21-5 32 0l8 11H43z" fill="#B64B55" />
-                  <path d="M56 48c7 5 16 5 23 0" fill="none" stroke="#C5A55A" strokeWidth="1.5" />
-
-                  {/* Groom */}
-                  <circle cx="112" cy="24" r="10" fill="#A66A4A" />
-                  <path d="M102 22c0-9 7-14 14-10 5 3 7 8 6 13-5-4-13-5-20-3z" fill="#17233F" />
-                  <path d="M109 30c2 2 5 2 7 0" fill="none" stroke="#4A2E26" strokeWidth="0.8" strokeLinecap="round" />
-                  <circle cx="109" cy="24" r="0.8" fill="#17233F" />
-                  <circle cx="116" cy="24" r="0.8" fill="#17233F" />
-                  <path d="M99 38c-9 5-12 14-14 28h50c-2-14-7-23-17-28z" fill="#26385F" />
-                  <path d="M112 38l-8 28h16z" fill="#F7F1E4" />
-                  <path d="M112 38l-2 28" stroke="#C5A55A" strokeWidth="1" />
-                  <path d="M99 43l-12 12M125 43l12 12" stroke="#A66A4A" strokeWidth="2.2" strokeLinecap="round" />
-
-                  {/* Holding hands */}
-                  <path d="M83 55c4-2 9-2 14 0" fill="none" stroke="#A66A4A" strokeWidth="3" strokeLinecap="round" />
-                </svg>
+                <Image
+                  src={coupleCaricature}
+                  alt="Illustrated portrait of Madhu and Surendra"
+                  width={1024}
+                  height={1536}
+                  priority
+                  style={{
+                    width: 180,
+                    height: 112,
+                    marginTop: 2,
+                    flexShrink: 0,
+                    objectFit: "cover",
+                    objectPosition: "center 38%",
+                    borderRadius: 8,
+                  }}
+                />
 
                 <span
                   style={{

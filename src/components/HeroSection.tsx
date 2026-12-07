@@ -2,6 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
+
+import coupleCaricature from "@/app/Gemini_Generated_Image_g9hfymg9hfymg9hf.png";
 
 function MandalaPattern() {
   const petals = 12;
@@ -138,34 +141,47 @@ export default function HeroSection() {
 
       <div style={{ position: "relative", zIndex: 10, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", maxWidth: 600 }}>
 
-        {/* Monogram avatars */}
+        {/* Couple caricature */}
         <motion.div
-          style={{ display: "flex", alignItems: "center", gap: 20, marginBottom: 40 }}
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          initial={{ opacity: 0, y: 24, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            position: "relative",
+            width: "min(340px, 82vw)",
+            marginBottom: 28,
+            padding: 10,
+            borderRadius: 220,
+            background: "linear-gradient(145deg, rgba(255,253,247,0.98), rgba(248,241,223,0.92))",
+            border: "1px solid rgba(197,165,90,0.42)",
+            boxShadow: "0 24px 60px rgba(95,23,36,0.12), 0 8px 24px rgba(197,165,90,0.12)",
+          }}
         >
-          {["M", "S"].map((letter) => (
-            <div
-              key={letter}
-              style={{
-                width: 80,
-                height: 80,
-                borderRadius: "50%",
-                border: "1.5px solid var(--gold)",
-                background: "rgba(253, 248, 244, 0.6)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontFamily: "var(--font-pinyon), cursive",
-                fontSize: "2rem",
-                color: "var(--gold)",
-              }}
-            >
-              {letter}
-            </div>
-          ))}
+          <div
+            style={{
+              position: "absolute",
+              inset: 5,
+              borderRadius: 220,
+              border: "1px solid rgba(122,31,43,0.18)",
+              pointerEvents: "none",
+              zIndex: 2,
+            }}
+          />
+          <Image
+            src={coupleCaricature}
+            alt="Illustrated portrait of Madhu and Surendra"
+            width={1024}
+            height={1536}
+            priority
+            style={{
+              width: "100%",
+              height: "auto",
+              display: "block",
+              borderRadius: 210,
+              objectFit: "cover",
+            }}
+          />
         </motion.div>
 
         {/* Names */}
