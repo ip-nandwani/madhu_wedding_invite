@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --rose: #C9A0A0;
-  --blush: #F2D7D5;
+  --rose: #8E9AAF;
+  --blush: #DDE3EC;
   --gold: #C5A55A;
-  --ivory: #FDF8F4;
-  --charcoal: #2D2926;
-  --brown: #3C2F2F;
-  --cream: #FAF3EB;
+  --ivory: #FDFBF5;
+  --charcoal: #151C2D;
+  --brown: #26324D;
+  --navy: #17233F;
+  --cream: #F7F1E4;
   --sage: #A8B5A2;
   --lavender: #C3B1D6;
-  --blush-light: #FFF5F3;
+  --blush-light: #EEF1F6;
 }
 
 @theme inline {
@@ -39,13 +40,29 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  overflow-y: auto;
 }
 
 body {
   background: var(--ivory);
   color: var(--brown);
   font-family: var(--font-poppins), sans-serif;
+  min-height: 100%;
   overflow-x: hidden;
+  overflow-y: visible;
+}
+
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 ::selection {
@@ -109,28 +126,30 @@ body {
 /* Backgrounds */
 .watercolor-bg {
   background:
-    radial-gradient(ellipse at 20% 50%, rgba(242, 215, 213, 0.4) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 20%, rgba(168, 181, 162, 0.3) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 80%, rgba(195, 177, 214, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 18% 35%, rgba(23, 35, 63, 0.10) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 18%, rgba(197, 165, 90, 0.13) 0%, transparent 42%),
+    radial-gradient(ellipse at 50% 85%, rgba(221, 227, 236, 0.55) 0%, transparent 46%),
     var(--ivory);
 }
 
 /* Glass cards */
 .glass-card {
-  background: rgba(253, 248, 244, 0.7);
+  background: rgba(253, 251, 245, 0.78);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(197, 165, 90, 0.15);
+  border: 1px solid rgba(197, 165, 90, 0.22);
 }
 
 /* 3D Scroll Depth System */
 .scroll-perspective {
-  perspective: 1200px;
+  perspective: none;
   perspective-origin: center center;
 }
 
 .depth-section {
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
+  transform: none;
+  transform-style: flat;
+  opacity: 1;
+  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

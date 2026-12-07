@@ -78,7 +78,7 @@ export default function GallerySection() {
               opacity: 0.2,
               userSelect: "none",
             }}>
-              M &amp; L
+              M &amp; S
             </span>
           </motion.div>
         ))}
@@ -97,7 +97,7 @@ export default function GallerySection() {
           textAlign: "center",
         }}
       >
-        Pre-wedding photos coming soon...
+        Wedding memories will be added here
       </motion.p>
 
       <style>{`

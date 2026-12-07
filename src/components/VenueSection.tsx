@@ -73,7 +73,7 @@ export default function VenueSection() {
         maxWidth: 720,
         marginBottom: 32,
       }}>
-        {/* Indore */}
+        {/* Utsav Hall */}
         <motion.div
           custom={0}
           variants={fadeUp}
@@ -93,12 +93,12 @@ export default function VenueSection() {
         >
           <div style={{ color: "var(--gold)", marginBottom: 4 }}><MapPinIcon /></div>
           <h3 style={{
-            fontFamily: "var(--font-cormorant), serif",
+            fontFamily: "var(--font-lora), serif",
             fontSize: "1.5rem",
             fontWeight: 600,
             color: "var(--brown)",
           }}>
-            Guru Nanak Niwas
+            Utsav Hall
           </h3>
           <p style={{
             fontFamily: "var(--font-poppins), sans-serif",
@@ -107,7 +107,7 @@ export default function VenueSection() {
             opacity: 0.65,
             lineHeight: 1.7,
           }}>
-            Manik Bagh Road, Indore
+            Bhandari Farms &amp; Resort
           </p>
           <span style={{
             fontFamily: "var(--font-poppins), sans-serif",
@@ -117,10 +117,10 @@ export default function VenueSection() {
             color: "var(--rose)",
             fontWeight: 500,
           }}>
-            10th July Events
+            28th December 2026
           </span>
           <a
-            href="https://www.google.com/maps/search/Guru+Nanak+Niwas+Manik+Bagh+Road+Indore"
+            href="https://www.google.com/maps/search/Utsav+Hall+Bhandari+Farms+and+Resort"
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -147,7 +147,7 @@ export default function VenueSection() {
           </a>
         </motion.div>
 
-        {/* Bhopal placeholder */}
+        {/* Amrit Bindu Lawn */}
         <motion.div
           custom={1}
           variants={fadeUp}
@@ -167,24 +167,23 @@ export default function VenueSection() {
             opacity: 0.7,
           }}
         >
-          <div style={{ color: "var(--rose)", opacity: 0.4 }}><MapPinIcon /></div>
+          <div style={{ color: "var(--rose)", opacity: 0.8 }}><MapPinIcon /></div>
           <h3 style={{
-            fontFamily: "var(--font-cormorant), serif",
+            fontFamily: "var(--font-lora), serif",
             fontSize: "1.5rem",
             fontWeight: 600,
             color: "var(--brown)",
-            opacity: 0.55,
           }}>
-            Bhopal Venue
+            Amrit Bindu Lawn
           </h3>
           <p style={{
             fontFamily: "var(--font-poppins), sans-serif",
             fontSize: "0.85rem",
             color: "var(--brown)",
-            opacity: 0.4,
+            opacity: 0.65,
             lineHeight: 1.7,
           }}>
-            Venue details coming soon
+            Bhandari Farms &amp; Resort
           </p>
           <span style={{
             fontFamily: "var(--font-poppins), sans-serif",
@@ -193,9 +192,8 @@ export default function VenueSection() {
             textTransform: "uppercase",
             color: "var(--lavender)",
             fontWeight: 500,
-            opacity: 0.5,
           }}>
-            Stay tuned
+            28th–29th December 2026
           </span>
         </motion.div>
       </div>
@@ -238,8 +236,8 @@ export default function VenueSection() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: "0.8rem", color: "var(--brown)", opacity: 0.65, lineHeight: 1.8, marginBottom: 20 }}>
-          <p><strong style={{ fontWeight: 500, opacity: 1 }}>Indore:</strong> Devi Ahilya Bai Holkar Airport (IDR)</p>
-          <p><strong style={{ fontWeight: 500, opacity: 1 }}>Bhopal:</strong> Raja Bhoj Airport (BHO)</p>
+          <p><strong style={{ fontWeight: 500, opacity: 1 }}>Main Venue:</strong> Bhandari Farms &amp; Resort</p>
+          <p><strong style={{ fontWeight: 500, opacity: 1 }}>Wedding:</strong> 29th December 2026 at 2:00 PM</p>
         </div>
 
         <div style={{
@@ -254,7 +252,7 @@ export default function VenueSection() {
             fontStyle: "italic",
             lineHeight: 1.7,
           }}>
-            We recommend guests traveling from Indore plan departure on the morning of 11th July
+            Please arrive at Utsav Hall, Amrit Bindu Lawn or The Grand Onex according to the function and time listed in the itinerary.
           </p>
         </div>
       </motion.div>

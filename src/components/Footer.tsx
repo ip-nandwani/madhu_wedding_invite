@@ -164,7 +164,7 @@ export default function Footer() {
             lineHeight: 1.2,
           }}
         >
-          #MnLForever
+          #MadhuKaSur
         </span>
         <p
           style={{

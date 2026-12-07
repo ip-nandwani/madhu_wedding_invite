@@ -1,11 +1,25 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { subscribeAmbientAudio, toggleAmbientAudio } from "@/lib/ambientAudio";
 
 export function useAudioToggle() {
   const [isMuted, setIsMuted] = useState(true);
-  const toggle = useCallback(() => setIsMuted((m) => !m), []);
+
+  useEffect(() => {
+    const unsubscribe = subscribeAmbientAudio((isPlaying) => {
+      setIsMuted(!isPlaying);
+    });
+    return () => {
+      unsubscribe();
+    };
+  }, []);
+
+  const toggle = useCallback(() => {
+    toggleAmbientAudio();
+  }, []);
+
   return { isMuted, toggle } as const;
 }
 
@@ -64,7 +78,7 @@ export default function AudioToggle() {
     <motion.button
       onClick={toggle}
       aria-label={isMuted ? "Unmute background music" : "Mute background music"}
-      className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-[#C5A55A]/40 bg-[#FDF8F4]/80 backdrop-blur-md shadow-lg cursor-pointer"
+      className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-[#C5A55A]/40 bg-[#FDFBF5]/90 text-[#17233F] backdrop-blur-md shadow-lg cursor-pointer"
       whileTap={{ scale: 0.9 }}
       animate={
         !isMuted

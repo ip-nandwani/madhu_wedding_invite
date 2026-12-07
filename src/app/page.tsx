@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 
 const EnvelopePreloader = dynamic(() => import("@/components/EnvelopePreloader"), { ssr: false });
@@ -16,36 +15,22 @@ const AudioToggle = dynamic(() => import("@/components/AudioToggle"), { ssr: fal
 const MobileNav = dynamic(() => import("@/components/MobileNav"), { ssr: false });
 
 function DepthSection({ children, index }: { children: React.ReactNode; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-
-  const z = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [-80, 0, 0, -40]);
-  const opacity = useTransform(scrollYProgress, [0, 0.15, 0.85, 1], [0.3, 1, 1, 0.3]);
-  const scale = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.94, 1, 1, 0.97]);
-  const rotateX = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [3, 0, 0, -2]);
-
-  return (
-    <motion.div
-      ref={ref}
-      className="depth-section"
-      style={{
-        translateZ: z,
-        opacity,
-        scale,
-        rotateX,
-        transformOrigin: "center center",
-      }}
-    >
-      {children}
-    </motion.div>
-  );
+  void index;
+  return <div className="depth-section">{children}</div>;
 }
 
 export default function Home() {
   const [showContent, setShowContent] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.style.overflowY = showContent ? "auto" : "hidden";
+    document.body.style.overflowY = showContent ? "visible" : "hidden";
+
+    return () => {
+      document.documentElement.style.overflowY = "";
+      document.body.style.overflowY = "";
+    };
+  }, [showContent]);
 
   return (
     <>

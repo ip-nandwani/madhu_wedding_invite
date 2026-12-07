@@ -4,9 +4,9 @@ import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const EVENTS = [
-  "Satsang & Puja",
-  "Mehendi",
-  "Mata Ki Chowki",
+  "Haldi Ceremony",
+  "Satsang",
+  "Ring Ceremony / Party",
   "Wedding Ceremony",
   "Reception",
 ] as const;

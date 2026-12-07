@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Poppins, Great_Vibes, Tiro_Devanagari_Hindi } from "next/font/google";
+import { Cormorant_Garamond, Poppins, Great_Vibes, Tiro_Devanagari_Hindi, Cinzel, Pinyon_Script, Lora } from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -30,14 +30,35 @@ const tiro = Tiro_Devanagari_Hindi({
   display: "swap",
 });
 
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const pinyon = Pinyon_Script({
+  variable: "--font-pinyon",
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+});
+
+const lora = Lora({
+  variable: "--font-lora",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Madhu & Lokesh — Wedding Invitation | July 2026",
+  title: "Madhu & Surendra — Wedding Invitation | December 2026",
   description:
-    "You're cordially invited to celebrate the wedding of Madhu Nandwani & Lokesh Totlani. July 10-12, 2026 | Indore & Bhopal",
+    "You're cordially invited to celebrate the wedding of Madhu Nandwani & Surendra Hotwani. 28–29 December 2026 | Bhandari Farms & Resort",
   openGraph: {
-    title: "Madhu & Lokesh — Wedding Invitation",
+    title: "Madhu & Surendra — Wedding Invitation",
     description:
-      "Join us in celebrating the union of Madhu & Lokesh. July 10-12, 2026 | Indore & Bhopal",
+      "Join us in celebrating the union of Madhu & Surendra. 28–29 December 2026 | Bhandari Farms & Resort",
     type: "website",
   },
 };
@@ -50,9 +71,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${poppins.variable} ${greatVibes.variable} ${tiro.variable}`}
+      className={`${cormorant.variable} ${poppins.variable} ${greatVibes.variable} ${tiro.variable} ${cinzel.variable} ${pinyon.variable} ${lora.variable}`}
     >
-      <body>{children}</body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

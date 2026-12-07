@@ -108,7 +108,7 @@ function StaggeredText({ text, className }: { text: string; className?: string }
   );
 }
 
-const weddingDate = new Date("2026-07-10T00:00:00");
+const weddingDate = new Date("2026-12-29T14:00:00+05:30");
 
 export default function HeroSection() {
   const { days, hours, minutes, seconds } = useCountdown(weddingDate);
@@ -146,7 +146,7 @@ export default function HeroSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          {["M", "L"].map((letter) => (
+          {["M", "S"].map((letter) => (
             <div
               key={letter}
               style={{
@@ -158,7 +158,7 @@ export default function HeroSection() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontFamily: "var(--font-great-vibes), cursive",
+                fontFamily: "var(--font-pinyon), cursive",
                 fontSize: "2rem",
                 color: "var(--gold)",
               }}
@@ -194,7 +194,7 @@ export default function HeroSection() {
           >
             &amp;
           </motion.span>
-          <StaggeredText text="Lokesh" className="gold-shimmer" />
+          <StaggeredText text="Surendra" className="gold-shimmer" />
         </h1>
 
         {/* Hindi text */}
@@ -229,13 +229,16 @@ export default function HeroSection() {
             With the blessings of their beloved parents
           </p>
           <p style={{ fontSize: "1rem", fontWeight: 500, color: "var(--brown)", marginBottom: 6, lineHeight: 1.6 }}>
-            Mr. &amp; Mrs. Narendra &amp; Varsha Nandwani
+            Mrs. Varsha &amp; Mr. Narendra Nandwani
+          </p>
+          <p style={{ fontSize: "0.85rem", color: "var(--brown)", opacity: 0.7, marginBottom: 6, lineHeight: 1.6 }}>
+            Smt. Sushila Devi &amp; Shri Shyamlal Nandwani
           </p>
           <p style={{ color: "var(--gold)", fontFamily: "var(--font-great-vibes), cursive", fontSize: "1.1rem", marginBottom: 6 }}>
             &amp;
           </p>
-          <p style={{ fontSize: "1rem", fontWeight: 500, color: "var(--brown)", marginBottom: 16, lineHeight: 1.6, opacity: 0.6 }}>
-            [Groom&apos;s Parents — To Be Announced]
+          <p style={{ fontSize: "1rem", fontWeight: 500, color: "var(--brown)", marginBottom: 16, lineHeight: 1.6 }}>
+            Mrs. Rekha &amp; Mr. Harish Kumar Hotwani
           </p>
           <p style={{ fontSize: "0.8rem", letterSpacing: 1, color: "var(--rose)", lineHeight: 1.8 }}>
             request the pleasure of your company at the wedding celebration of their children
@@ -285,6 +288,7 @@ export default function HeroSection() {
                   letterSpacing: 2,
                   textTransform: "uppercase",
                   color: "var(--rose)",
+                  fontFamily: "var(--font-lora), serif",
                 }}
               >
                 {unit.label}

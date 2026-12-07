@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 
-const COLORS = ["#F2D7D5", "#C9A0A0", "#C3B1D6", "#E8D5A3"];
+const COLORS = ["#C5A55A", "#E5D3AA", "#26385F", "#17233F"];
 
 function seededRandom(seed: number) {
   const x = Math.sin(seed * 9301 + 49297) * 49297;
