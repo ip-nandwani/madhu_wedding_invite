@@ -2,9 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
-
-import coupleCaricature from "@/app/Gemini_Generated_Image_g9hfymg9hfymg9hf.png";
 
 function MandalaPattern() {
   const petals = 12;
@@ -141,123 +138,106 @@ export default function HeroSection() {
 
       <div style={{ position: "relative", zIndex: 10, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", maxWidth: 600 }}>
 
-        {/* Couple caricature */}
+        {/* Divine blessing heading */}
         <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.96 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          style={{
-            position: "relative",
-            width: "min(340px, 82vw)",
-            marginBottom: 28,
-            padding: 10,
-            borderRadius: 220,
-            background: "linear-gradient(145deg, rgba(255,253,247,0.98), rgba(248,241,223,0.92))",
-            border: "1px solid rgba(197,165,90,0.42)",
-            boxShadow: "0 24px 60px rgba(95,23,36,0.12), 0 8px 24px rgba(197,165,90,0.12)",
-          }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          style={{ marginBottom: 36 }}
         >
-          <div
+          <p
             style={{
-              position: "absolute",
-              inset: 5,
-              borderRadius: 220,
-              border: "1px solid rgba(122,31,43,0.18)",
-              pointerEvents: "none",
-              zIndex: 2,
+              fontFamily: "var(--font-tiro), serif",
+              fontSize: "clamp(1.05rem, 3.5vw, 1.35rem)",
+              color: "var(--brown)",
+              marginBottom: 8,
             }}
-          />
-          <Image
-            src={coupleCaricature}
-            alt="Illustrated portrait of Madhu and Surendra"
-            width={1024}
-            height={1536}
-            priority
+          >
+            ॥ श्री परमहंस दयाल जी महाराज ॥
+          </p>
+          <p
             style={{
-              width: "100%",
-              height: "auto",
-              display: "block",
-              borderRadius: 210,
-              objectFit: "cover",
+              fontFamily: "var(--font-cormorant), serif",
+              fontSize: "clamp(0.72rem, 2.3vw, 0.9rem)",
+              color: "var(--rose)",
+              letterSpacing: 2,
             }}
-          />
+          >
+            With the divine grace of Shri Guru Maharaj Ji
+          </p>
         </motion.div>
 
-        {/* Names */}
-        <h1
-          style={{
-            fontFamily: "var(--font-cormorant), serif",
-            fontSize: "clamp(3rem, 8vw, 5.5rem)",
-            fontWeight: 600,
-            lineHeight: 1.1,
-            marginBottom: 16,
-          }}
-        >
-          <StaggeredText text="Madhu" className="gold-shimmer" />
-          <motion.span
-            style={{
-              fontFamily: "var(--font-great-vibes), cursive",
-              color: "var(--gold)",
-              fontSize: "0.5em",
-              display: "inline-block",
-              margin: "0 12px",
-            }}
-            initial={{ opacity: 0, scale: 0 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, duration: 0.6, type: "spring" }}
-          >
-            &amp;
-          </motion.span>
-          <StaggeredText text="Surendra" className="gold-shimmer" />
-        </h1>
-
-        {/* Hindi text */}
-        <motion.p
-          style={{
-            fontFamily: "var(--font-tiro), serif",
-            fontSize: "1.6rem",
-            color: "var(--rose)",
-            marginBottom: 48,
-          }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.8, duration: 1 }}
-        >
-          शुभ विवाह
-        </motion.p>
-
-        {/* Parents */}
+        {/* Bride and groom details */}
         <motion.div
           style={{
-            marginBottom: 48,
-            maxWidth: 480,
+            maxWidth: 520,
+            marginBottom: 36,
             fontFamily: "var(--font-poppins), sans-serif",
           }}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 1, duration: 0.8 }}
+          transition={{ delay: 0.35, duration: 0.8 }}
         >
-          <p style={{ fontSize: "0.8rem", letterSpacing: 3, textTransform: "uppercase", color: "var(--rose)", marginBottom: 16 }}>
-            With the blessings of their beloved parents
+          <h2
+            style={{
+              fontFamily: "var(--font-pinyon), cursive",
+              fontSize: "clamp(3.1rem, 9vw, 4.8rem)",
+              color: "var(--gold)",
+              lineHeight: 1,
+              marginBottom: 10,
+            }}
+          >
+            Madhu
+          </h2>
+          <p style={{ fontSize: "clamp(0.82rem, 2.5vw, 0.95rem)", color: "var(--brown)", lineHeight: 1.7 }}>
+            Daughter of Mrs. Varsha &amp; Mr. Narendra Nandwani
           </p>
-          <p style={{ fontSize: "1rem", fontWeight: 500, color: "var(--brown)", marginBottom: 6, lineHeight: 1.6 }}>
-            Mrs. Varsha &amp; Mr. Narendra Nandwani
+          <p style={{ fontSize: "clamp(0.76rem, 2.3vw, 0.88rem)", color: "var(--rose)", lineHeight: 1.7, marginTop: 4 }}>
+            Grand Daughter of Smt. Sushila Devi &amp; Shri Shyamlal Nandwani
           </p>
-          <p style={{ fontSize: "0.85rem", color: "var(--brown)", opacity: 0.7, marginBottom: 6, lineHeight: 1.6 }}>
-            Smt. Sushila Devi &amp; Shri Shyamlal Nandwani
-          </p>
-          <p style={{ color: "var(--gold)", fontFamily: "var(--font-great-vibes), cursive", fontSize: "1.1rem", marginBottom: 6 }}>
+
+          <p
+            style={{
+              fontFamily: "var(--font-great-vibes), cursive",
+              color: "var(--gold)",
+              fontSize: "1.8rem",
+              margin: "12px 0",
+            }}
+          >
             &amp;
           </p>
-          <p style={{ fontSize: "1rem", fontWeight: 500, color: "var(--brown)", marginBottom: 16, lineHeight: 1.6 }}>
-            Mrs. Rekha &amp; Mr. Harish Kumar Hotwani
+
+          <h2
+            style={{
+              fontFamily: "var(--font-pinyon), cursive",
+              fontSize: "clamp(3.1rem, 9vw, 4.8rem)",
+              color: "var(--gold)",
+              lineHeight: 1,
+              marginBottom: 10,
+            }}
+          >
+            Surendra
+          </h2>
+          <p style={{ fontSize: "clamp(0.82rem, 2.5vw, 0.95rem)", color: "var(--brown)", lineHeight: 1.7 }}>
+            Son of Mrs. Rekha &amp; Mr. Harish Kumar Hotwani
           </p>
-          <p style={{ fontSize: "0.8rem", letterSpacing: 1, color: "var(--rose)", lineHeight: 1.8 }}>
-            request the pleasure of your company at the wedding celebration of their children
+          <p style={{ fontSize: "clamp(0.76rem, 2.3vw, 0.88rem)", color: "var(--rose)", lineHeight: 1.7, marginTop: 4 }}>
+            Grand Son of Late Smt Janki Devi &amp; Late Shri Lalchand Hotwani
+          </p>
+
+          <p
+            style={{
+              marginTop: 24,
+              fontSize: "clamp(0.78rem, 2.4vw, 0.92rem)",
+              color: "var(--brown)",
+              lineHeight: 1.85,
+              letterSpacing: 0.25,
+            }}
+          >
+            Joyfully invite you to celebrate our wedding.<br />
+            Your presence and duas mean the world to us.
           </p>
         </motion.div>
 

@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --rose: #8E9AAF;
-  --blush: #DDE3EC;
+  --rose: #7A1F2B;
+  --blush: #F2E4C1;
   --gold: #C5A55A;
-  --ivory: #FDFBF5;
-  --charcoal: #151C2D;
-  --brown: #26324D;
-  --navy: #17233F;
-  --cream: #F7F1E4;
+  --ivory: #FFFDF7;
+  --charcoal: #3F1018;
+  --brown: #6B3F2A;
+  --navy: #7A1F2B;
+  --cream: #F8F1DF;
   --sage: #A8B5A2;
-  --lavender: #C3B1D6;
-  --blush-light: #EEF1F6;
+  --lavender: #E5D3AA;
+  --blush-light: #FFF8EC;
 }
 
 @theme inline {
@@ -126,9 +126,9 @@ body::-webkit-scrollbar {
 /* Backgrounds */
 .watercolor-bg {
   background:
-    radial-gradient(ellipse at 18% 35%, rgba(23, 35, 63, 0.10) 0%, transparent 48%),
+    radial-gradient(ellipse at 18% 35%, rgba(122, 31, 43, 0.07) 0%, transparent 48%),
     radial-gradient(ellipse at 82% 18%, rgba(197, 165, 90, 0.13) 0%, transparent 42%),
-    radial-gradient(ellipse at 50% 85%, rgba(221, 227, 236, 0.55) 0%, transparent 46%),
+    radial-gradient(ellipse at 50% 85%, rgba(242, 228, 193, 0.38) 0%, transparent 46%),
     var(--ivory);
 }
 

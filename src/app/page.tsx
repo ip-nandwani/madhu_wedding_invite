@@ -9,7 +9,7 @@ const HeroSection = dynamic(() => import("@/components/HeroSection"), { ssr: fal
 const EventsTimeline = dynamic(() => import("@/components/EventsTimeline"), { ssr: false });
 const VenueSection = dynamic(() => import("@/components/VenueSection"), { ssr: false });
 const GallerySection = dynamic(() => import("@/components/GallerySection"), { ssr: false });
-const RSVPSection = dynamic(() => import("@/components/RSVPSection"), { ssr: false });
+const RSVPSection = dynamic(() => import("@/components/RSVPSectionSimple"), { ssr: false });
 const Footer = dynamic(() => import("@/components/Footer"), { ssr: false });
 const FloatingPetals = dynamic(() => import("@/components/FloatingPetals"), { ssr: false });
 const AudioToggle = dynamic(() => import("@/components/AudioToggle"), { ssr: false });

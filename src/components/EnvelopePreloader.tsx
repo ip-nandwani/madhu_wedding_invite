@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { startAmbientAudio } from "@/lib/ambientAudio";
 import Image from "next/image";
@@ -26,6 +26,8 @@ const PETALS = Array.from({ length: 12 }, (_, i) => {
 export default function EnvelopePreloader({ onComplete }: EnvelopePreloaderProps) {
   const [isOpened, setIsOpened] = useState(false);
   const [isDismissing, setIsDismissing] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const touchStartY = useRef<number | null>(null);
 
   const handleSealTap = useCallback(() => {
     if (isOpened) return;
@@ -39,10 +41,51 @@ export default function EnvelopePreloader({ onComplete }: EnvelopePreloaderProps
     setTimeout(onComplete, 600);
   }, [isOpened, onComplete]);
 
+  // Close the envelope on outside click
+  useEffect(() => {
+    const onOutsideClick = (e: MouseEvent) => {
+      if (!containerRef.current || containerRef.current.contains(e.target as Node)) return;
+      if (isOpened) setIsDismissing(true);
+    };
+
+    document.addEventListener("mousedown", onOutsideClick);
+    return () => document.removeEventListener("mousedown", onOutsideClick);
+  }, [isOpened]);
+
+  useEffect(() => {
+    if (!isOpened) return;
+
+    const handleWheel = (event: WheelEvent) => {
+      if (event.deltaY > 20) handleSkip();
+    };
+
+    const handleTouchStart = (event: TouchEvent) => {
+      touchStartY.current = event.touches[0]?.clientY ?? null;
+    };
+
+    const handleTouchEnd = (event: TouchEvent) => {
+      if (touchStartY.current === null) return;
+      const endY = event.changedTouches[0]?.clientY ?? touchStartY.current;
+      if (touchStartY.current - endY > 35) handleSkip();
+      touchStartY.current = null;
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: true });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchend", handleTouchEnd, { passive: true });
+
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchend", handleTouchEnd);
+    };
+  }, [isOpened, handleSkip]);
+
   return (
     <AnimatePresence>
       {!isDismissing && (
         <motion.div
+          ref={containerRef}
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8 }}
