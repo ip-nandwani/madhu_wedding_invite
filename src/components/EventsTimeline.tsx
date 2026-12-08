@@ -82,6 +82,33 @@ const MapPinMini = () => (
   </svg>
 );
 
+const HaldiIcon = () => (
+  <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#C5A55A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <ellipse cx="20" cy="28" rx="12" ry="5" />
+    <path d="M8 28c2 7 22 7 24 0" />
+    <ellipse cx="20" cy="27" rx="9" ry="3" fill="#E8D5A3" fillOpacity="0.35" />
+    <circle cx="17" cy="25" r="1" fill="#C5A55A" />
+    <circle cx="21" cy="24" r="1" fill="#C5A55A" />
+    <circle cx="24" cy="26" r="1" fill="#C5A55A" />
+  </svg>
+);
+
+const RingIcon = () => (
+  <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#C5A55A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="20" cy="23" r="9" />
+    <path d="M15 14l5-8 5 8-5 4z" fill="#E8D5A3" fillOpacity="0.28" />
+    <path d="M15 14h10M20 6v8" />
+  </svg>
+);
+
+const ReceptionIcon = () => (
+  <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#C5A55A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M10 7h8l-1 8c-.4 3-2 5-3 5s-2.6-2-3-5z" />
+    <path d="M22 7h8l-1 8c-.4 3-2 5-3 5s-2.6-2-3-5z" />
+    <path d="M14 20v8M26 20v8M9 31c3-2 7-2 10 0M21 31c3-2 7-2 10 0" />
+  </svg>
+);
+
 type EventData = {
   time: string;
   name: string;
@@ -107,24 +134,24 @@ const DAYS: DayData[] = [
     events: [
       {
         time: "12:00 PM onwards",
-        name: "Blossoms Before Forever — Haldi",
+        name: "Blossoms Before Forever - Haldi",
         description: "A splash of yellow, a shower of flowers and a beautiful beginning filled with love and laughter",
         venue: "Utsav Hall, Bhandari Farms & Resort",
         icon: <DiyaIcon />,
       },
       {
         time: "4:00 PM onwards",
-        name: "Satsang",
+        name: "Shubh Satsang",
         description: "An afternoon of devotion, divine blessings and prayers for a beautiful journey ahead",
         venue: "Utsav Hall, Bhandari Farms & Resort",
         icon: <FlameIcon />,
       },
       {
         time: "8:30 PM onwards",
-        name: "Khushiyon Ka Karwaan",
+        name: "Geet & Groove - Ring Ceremony",
         description: "An evening filled with music, dance, laughter and unforgettable memories",
         venue: "Amrit Bindu Lawn, Bhandari Farms & Resort",
-        icon: <HennaIcon />,
+        icon: <RingIcon />,
       },
     ],
   },
@@ -135,17 +162,17 @@ const DAYS: DayData[] = [
     events: [
       {
         time: "2:00 PM",
-        name: "Wedding Ceremony",
+        name: "Mangal Phere - Wedding Ceremony",
         description: "With sacred traditions and divine blessings, two souls unite for a lifetime of love",
         venue: "Bhandari Farms & Resort",
         icon: <MandapIcon />,
       },
       {
         time: "8:30 PM onwards",
-        name: "Reception",
-        description: "An elegant evening celebrating love and togetherness, followed by dinner",
+        name: "Sneh Milan - The Grand Reception",
+        description: "An evening of love, laughter and togetherness, celebrating the beautiful beginning of forever",
         venue: "The Grand Onex, Bhandari Farms & Resort",
-        icon: <SparkleIcon />,
+        icon: <ReceptionIcon />,
       },
     ],
   },
