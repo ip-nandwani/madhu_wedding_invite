@@ -203,7 +203,7 @@ export default function HeroSection() {
             }}
           >
             Joyfully invite you to celebrate our wedding.<br />
-            Your presence and duas mean the world to us.
+            Your presence and blessings mean the world to us.
           </p>
         </motion.div>
       </div>

@@ -129,7 +129,7 @@ const DAYS: DayData[] = [
     ],
   },
   {
-    label: "Wedding Day",
+    label: "",
     date: "Tuesday, 29th December 2026",
     city: "Bhandari Farms & Resort",
     events: [
