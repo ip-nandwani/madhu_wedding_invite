@@ -89,21 +89,20 @@ function StaggeredText({ text, className }: { text: string; className?: string }
 export default function HeroSection() {
   return (
     <section
-      className="watercolor-bg"
+      className="watercolor-bg hero-section"
       style={{
         position: "relative",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        justifyContent: "center",
-        minHeight: "100vh",
-        padding: "5rem 1.5rem 4rem",
+        minHeight: "100dvh",
+        padding: "clamp(20px, 4dvh, 48px) clamp(16px, 4vw, 24px) max(88px, calc(env(safe-area-inset-bottom) + 72px))",
         overflow: "hidden",
       }}
     >
       <MandalaPattern />
 
-      <div style={{ position: "relative", zIndex: 10, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", maxWidth: 600 }}>
+      <div className="hero-content" style={{ position: "relative", zIndex: 10, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", maxWidth: 600 }}>
 
         {/* Divine blessing heading */}
         <motion.div
@@ -111,7 +110,7 @@ export default function HeroSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          style={{ marginBottom: 36 }}
+          style={{ marginBottom: "clamp(16px, 3dvh, 32px)" }}
         >
           <p
             style={{
@@ -128,7 +127,7 @@ export default function HeroSection() {
               fontFamily: "var(--font-cormorant), serif",
               fontSize: "clamp(0.72rem, 2.3vw, 0.9rem)",
               color: "var(--rose)",
-              letterSpacing: 2,
+              letterSpacing: 1,
             }}
           >
             With the divine grace of Shri Guru Maharaj Ji
@@ -137,6 +136,7 @@ export default function HeroSection() {
 
         {/* Bride and groom details */}
         <motion.div
+          className="hero-details"
           style={{
             maxWidth: 520,
             fontFamily: "var(--font-poppins), sans-serif",
@@ -146,59 +146,64 @@ export default function HeroSection() {
           viewport={{ once: true }}
           transition={{ delay: 0.35, duration: 0.8 }}
         >
-          <h2
-            style={{
-              fontFamily: "var(--font-pinyon), cursive",
-              fontSize: "clamp(3.1rem, 9vw, 4.8rem)",
-              color: "var(--gold)",
-              lineHeight: 1,
-              marginBottom: 10,
-            }}
-          >
-            Madhu
-          </h2>
-          <p style={{ fontSize: "clamp(0.76rem, 2.3vw, 0.88rem)", color: "var(--rose)", lineHeight: 1.7, marginTop: 4 }}>
-            Grand Daughter of Smt. Sushila Devi &amp; Shri Shyamlal Nandwani
-          </p>
-          <p style={{ fontSize: "clamp(0.82rem, 2.5vw, 0.95rem)", color: "var(--brown)", lineHeight: 1.7 }}>
-            Daughter of Mrs. Varsha &amp; Mr. Narendra Nandwani
-          </p>
+          <div>
+            <h2
+              style={{
+                fontFamily: "var(--font-pinyon), cursive",
+                fontSize: "clamp(2.6rem, min(9vw, 8dvh), 4.8rem)",
+                color: "var(--gold)",
+                lineHeight: 1,
+                marginBottom: 10,
+              }}
+            >
+              Madhu
+            </h2>
+            <p style={{ fontSize: "clamp(0.72rem, 2.3vw, 0.88rem)", color: "var(--rose)", lineHeight: 1.5, marginTop: 4 }}>
+              Grand Daughter of Smt. Sushila Devi &amp; Shri Shyamlal Nandwani
+            </p>
+            <p style={{ fontSize: "clamp(0.76rem, 2.5vw, 0.95rem)", color: "var(--brown)", lineHeight: 1.5 }}>
+              Daughter of Mrs. Varsha &amp; Mr. Narendra Nandwani
+            </p>
+          </div>
 
           <p
             style={{
               fontFamily: "var(--font-great-vibes), cursive",
               color: "var(--gold)",
               fontSize: "1.8rem",
-              margin: "12px 0",
+              lineHeight: 1,
+              margin: "clamp(8px, 1.5dvh, 12px) 0",
             }}
           >
             &amp;
           </p>
 
-          <h2
-            style={{
-              fontFamily: "var(--font-pinyon), cursive",
-              fontSize: "clamp(3.1rem, 9vw, 4.8rem)",
-              color: "var(--gold)",
-              lineHeight: 1,
-              marginBottom: 10,
-            }}
-          >
-            Surendra
-          </h2>
-          <p style={{ fontSize: "clamp(0.76rem, 2.3vw, 0.88rem)", color: "var(--rose)", lineHeight: 1.7, marginTop: 4 }}>
-            Grand Son of Late Smt Janki Devi &amp; Late Shri Lalchand Hotwani
-          </p>
-          <p style={{ fontSize: "clamp(0.82rem, 2.5vw, 0.95rem)", color: "var(--brown)", lineHeight: 1.7 }}>
-            Son of Mrs. Rekha &amp; Mr. Harish Kumar Hotwani
-          </p>
+          <div>
+            <h2
+              style={{
+                fontFamily: "var(--font-pinyon), cursive",
+                fontSize: "clamp(2.6rem, min(9vw, 8dvh), 4.8rem)",
+                color: "var(--gold)",
+                lineHeight: 1,
+                marginBottom: 10,
+              }}
+            >
+              Surendra
+            </h2>
+            <p style={{ fontSize: "clamp(0.72rem, 2.3vw, 0.88rem)", color: "var(--rose)", lineHeight: 1.5, marginTop: 4 }}>
+              Grand Son of Late Smt Janki Devi &amp; Late Shri Lalchand Hotwani
+            </p>
+            <p style={{ fontSize: "clamp(0.76rem, 2.5vw, 0.95rem)", color: "var(--brown)", lineHeight: 1.5 }}>
+              Son of Mrs. Rekha &amp; Mr. Harish Kumar Hotwani
+            </p>
+          </div>
 
           <p
             style={{
-              marginTop: 24,
+              marginTop: "clamp(12px, 2dvh, 24px)",
               fontSize: "clamp(0.78rem, 2.4vw, 0.92rem)",
               color: "var(--brown)",
-              lineHeight: 1.85,
+              lineHeight: 1.6,
               letterSpacing: 0.25,
             }}
           >
@@ -209,7 +214,7 @@ export default function HeroSection() {
       </div>
 
       {/* Bottom divider */}
-      <div style={{ position: "absolute", bottom: 32, left: 0, right: 0 }}>
+      <div style={{ position: "absolute", bottom: "max(76px, calc(env(safe-area-inset-bottom) + 60px))", left: 0, right: 0 }}>
         <div className="section-divider" />
       </div>
     </section>

@@ -28,12 +28,12 @@ function DepthSection({
   return (
     <div className="screen-section depth-section">
       {children}
-      {showScrollCue && index < 3 && nextHref && <ScrollCue href={nextHref} onNavigate={onNavigate} />}
+      {showScrollCue && index < 3 && nextHref && <ScrollCue href={nextHref} onNavigate={onNavigate} appearImmediately={index === 0} />}
     </div>
   );
 }
 
-function ScrollCue({ href = "#events", onNavigate }: { href?: string; onNavigate?: (href: string) => void }) {
+function ScrollCue({ href = "#events", onNavigate, appearImmediately = false }: { href?: string; onNavigate?: (href: string) => void; appearImmediately?: boolean }) {
   const handleClick = () => {
     if (onNavigate) {
       onNavigate(href);
@@ -59,9 +59,9 @@ function ScrollCue({ href = "#events", onNavigate }: { href?: string; onNavigate
         type="button"
         onClick={handleClick}
         aria-label="Scroll to the next section"
-        initial={{ opacity: 0, y: 12 }}
+        initial={appearImmediately ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2, duration: 0.6 }}
+        transition={{ delay: appearImmediately ? 0 : 1.2, duration: 0.6 }}
         style={{
           pointerEvents: "auto",
           display: "flex",
