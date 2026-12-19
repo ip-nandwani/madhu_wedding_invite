@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
+import HeroSection from "@/components/HeroSection";
 
 const EnvelopePreloader = dynamic(() => import("@/components/EnvelopePreloader"), { ssr: false });
-const HeroSection = dynamic(() => import("@/components/HeroSection"), { ssr: false });
 const EventsTimeline = dynamic(() => import("@/components/EventsTimeline"), { ssr: false });
 const RSVPSection = dynamic(() => import("@/components/RSVPSectionSimple"), { ssr: false });
 const Footer = dynamic(() => import("@/components/Footer"), { ssr: false });
@@ -96,6 +96,7 @@ export default function Home() {
   const [showContent, setShowContent] = useState(false);
   const [canScrollMore, setCanScrollMore] = useState(true);
   const scrollContainerRef = useRef<HTMLElement | null>(null);
+  const dismissedByWheelRef = useRef(false);
 
   const scrollToOffset = useCallback((targetTop: number) => {
     const el = scrollContainerRef.current;
@@ -136,6 +137,8 @@ export default function Home() {
     let wheelDirection = 0;
     let wheelLimit = 0;
     let wheelTransition = false;
+    let wheelStartedAt = 0;
+    let openingWheelUntil = dismissedByWheelRef.current ? performance.now() + 250 : 0;
     let touch: {
       startY: number;
       lastY: number;
@@ -180,16 +183,27 @@ export default function Home() {
         return;
       }
 
+      const rect = el.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) return;
+      event.preventDefault();
+      const now = performance.now();
+      // Consume the tail of the gesture that dismissed the envelope.
+      if (now < openingWheelUntil) {
+        openingWheelUntil = now + 250;
+        return;
+      }
+
       if (momentumFrame !== null) cancelAnimationFrame(momentumFrame);
       momentumFrame = null;
-      event.preventDefault();
       const direction = Math.sign(event.deltaY);
-      if (wheelTimer === null || direction !== wheelDirection) {
+      const reachedLimit = Math.abs(el.scrollTop - wheelLimit) <= 2;
+      if (wheelTimer === null || direction !== wheelDirection || (reachedLimit && now - wheelStartedAt >= 800)) {
         const bounds = getScrollLimit(direction);
         if (!bounds) return;
         wheelTransition = bounds.transition;
         wheelDirection = direction;
         wheelLimit = bounds.limit;
+        wheelStartedAt = now;
         if (wheelTransition) scrollToOffset(wheelLimit);
       }
 
@@ -286,9 +300,10 @@ export default function Home() {
       setCanScrollMore(remaining > 4);
     };
 
+    el.scrollTo({ top: 0, behavior: "instant" });
     updateScrollCue();
     el.addEventListener("scroll", updateScrollCue, { passive: true });
-    el.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("wheel", handleWheel, { passive: false, capture: true });
     el.addEventListener("touchstart", handleTouchStart, { passive: true });
     el.addEventListener("touchmove", handleTouchMove, { passive: false });
     el.addEventListener("touchend", handleTouchEnd, { passive: true });
@@ -299,7 +314,7 @@ export default function Home() {
       if (wheelTimer !== null) window.clearTimeout(wheelTimer);
       if (momentumFrame !== null) cancelAnimationFrame(momentumFrame);
       el.removeEventListener("scroll", updateScrollCue);
-      el.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("wheel", handleWheel, true);
       el.removeEventListener("touchstart", handleTouchStart);
       el.removeEventListener("touchmove", handleTouchMove);
       el.removeEventListener("touchend", handleTouchEnd);
@@ -311,7 +326,10 @@ export default function Home() {
   return (
     <>
       {!showContent && (
-        <EnvelopePreloader onComplete={() => setShowContent(true)} />
+        <EnvelopePreloader onComplete={(dismissedByWheel) => {
+          dismissedByWheelRef.current = dismissedByWheel;
+          setShowContent(true);
+        }} />
       )}
 
       {showContent && (

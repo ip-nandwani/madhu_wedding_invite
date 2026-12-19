@@ -158,7 +158,6 @@ body::-webkit-scrollbar {
   overflow-y: auto;
   overflow-x: hidden;
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
   overscroll-behavior-y: contain;
   scrollbar-width: none;
 }
@@ -172,8 +171,6 @@ body::-webkit-scrollbar {
   width: 100%;
   min-height: 100svh;
   overflow-x: clip;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 .screen-section > section,

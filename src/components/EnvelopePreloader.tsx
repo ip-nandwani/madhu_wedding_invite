@@ -8,7 +8,7 @@ import monogramImage from "@/app/Elegant Maroon Hindi-English Monogram with Lotu
 import coupleCaricature from "@/app/Gemini_Generated_Image_g9hfymg9hfymg9hf.png";
 
 interface EnvelopePreloaderProps {
-  onComplete: () => void;
+  onComplete: (dismissedByWheel: boolean) => void;
 }
 
 const PETALS = Array.from({ length: 12 }, (_, i) => {
@@ -28,9 +28,14 @@ export default function EnvelopePreloader({ onComplete }: EnvelopePreloaderProps
   const [isDismissing, setIsDismissing] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const touchStartY = useRef<number | null>(null);
+  const dismissTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dismissedByWheel = useRef(false);
 
   useEffect(() => {
     prepareAmbientAudio();
+    return () => {
+      if (dismissTimer.current !== null) clearTimeout(dismissTimer.current);
+    };
   }, []);
 
   const handleSealTap = useCallback(() => {
@@ -40,28 +45,32 @@ export default function EnvelopePreloader({ onComplete }: EnvelopePreloaderProps
   }, [isOpened]);
 
   const handleSkip = useCallback(() => {
-    if (!isOpened) return;
+    if (!isOpened || dismissTimer.current !== null) return;
     startAmbientAudio();
     setIsDismissing(true);
-    setTimeout(onComplete, 600);
+    dismissTimer.current = setTimeout(() => onComplete(dismissedByWheel.current), 600);
   }, [isOpened, onComplete]);
 
   // Close the envelope on outside click
   useEffect(() => {
     const onOutsideClick = (e: MouseEvent) => {
       if (!containerRef.current || containerRef.current.contains(e.target as Node)) return;
-      if (isOpened) setIsDismissing(true);
+      handleSkip();
     };
 
     document.addEventListener("mousedown", onOutsideClick);
     return () => document.removeEventListener("mousedown", onOutsideClick);
-  }, [isOpened]);
+  }, [handleSkip]);
 
   useEffect(() => {
     if (!isOpened) return;
 
     const handleWheel = (event: WheelEvent) => {
-      if (event.deltaY > 20) handleSkip();
+      event.preventDefault();
+      if (event.deltaY > 20) {
+        if (dismissTimer.current === null) dismissedByWheel.current = true;
+        handleSkip();
+      }
     };
 
     const handleTouchStart = (event: TouchEvent) => {
@@ -75,7 +84,7 @@ export default function EnvelopePreloader({ onComplete }: EnvelopePreloaderProps
       touchStartY.current = null;
     };
 
-    window.addEventListener("wheel", handleWheel, { passive: true });
+    window.addEventListener("wheel", handleWheel, { passive: false });
     window.addEventListener("touchstart", handleTouchStart, { passive: true });
     window.addEventListener("touchend", handleTouchEnd, { passive: true });
 
