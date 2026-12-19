@@ -96,8 +96,6 @@ export default function Home() {
   const [showContent, setShowContent] = useState(false);
   const [canScrollMore, setCanScrollMore] = useState(true);
   const scrollContainerRef = useRef<HTMLElement | null>(null);
-  const programmaticTargetRef = useRef<number | null>(null);
-  const programmaticTimeoutRef = useRef<number | null>(null);
 
   const scrollToOffset = useCallback((targetTop: number) => {
     const el = scrollContainerRef.current;
@@ -105,15 +103,6 @@ export default function Home() {
 
     const clampedTop = Math.max(0, Math.min(targetTop, el.scrollHeight - el.clientHeight));
     if (Math.abs(el.scrollTop - clampedTop) <= 2) return;
-
-    programmaticTargetRef.current = clampedTop;
-    if (programmaticTimeoutRef.current !== null) {
-      window.clearTimeout(programmaticTimeoutRef.current);
-    }
-    programmaticTimeoutRef.current = window.setTimeout(() => {
-      programmaticTargetRef.current = null;
-      programmaticTimeoutRef.current = null;
-    }, 800);
 
     el.scrollTo({ top: clampedTop, behavior: "smooth" });
   }, []);
@@ -143,153 +132,176 @@ export default function Home() {
     const el = scrollContainerRef.current;
     if (!el) return;
 
-    let lastScrollTop = el.scrollTop;
-    let gestureStartTop = el.scrollTop;
-    let direction: "down" | "up" = "down";
-    let isTouching = false;
-    let wheelActive = false;
     let wheelTimer: number | null = null;
-    let snapTimer: number | null = null;
+    let wheelDirection = 0;
+    let wheelLimit = 0;
+    let wheelTransition = false;
+    let touch: {
+      startY: number;
+      lastY: number;
+      lastTime: number;
+      velocity: number;
+      direction: number;
+      limit: number;
+      min: number;
+      max: number;
+      transition: boolean;
+    } | null = null;
+    let momentumFrame: number | null = null;
+
+    const getScrollLimit = (direction: number) => {
+      const sections = Array.from(el.querySelectorAll<HTMLElement>(":scope > .screen-section"));
+      const top = el.scrollTop;
+      let index = sections.length - 1;
+      while (index > 0 && sections[index].offsetTop > top + 2) index--;
+      const current = sections[Math.max(0, index)];
+      if (!current) return null;
+
+      const start = current.offsetTop;
+      const end = Math.max(start, start + current.offsetHeight - el.clientHeight);
+      const insideLongSection = direction > 0 ? top < end - 2 : top > start + 2;
+      const adjacent = sections[index + direction];
+      const limit = insideLongSection
+        ? direction > 0 ? end : start
+        : adjacent
+          ? direction > 0
+            ? adjacent.offsetTop
+            : Math.max(adjacent.offsetTop, adjacent.offsetTop + adjacent.offsetHeight - el.clientHeight)
+          : top;
+      return { limit, transition: !insideLongSection, start, end };
+    };
+
+    const handleWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.deltaY === 0) return;
+
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest("[data-scroll-lock]")) {
+        if (!target.closest("[data-scrollable-dialog]")) event.preventDefault();
+        return;
+      }
+
+      if (momentumFrame !== null) cancelAnimationFrame(momentumFrame);
+      momentumFrame = null;
+      event.preventDefault();
+      const direction = Math.sign(event.deltaY);
+      if (wheelTimer === null || direction !== wheelDirection) {
+        const bounds = getScrollLimit(direction);
+        if (!bounds) return;
+        wheelTransition = bounds.transition;
+        wheelDirection = direction;
+        wheelLimit = bounds.limit;
+        if (wheelTransition) scrollToOffset(wheelLimit);
+      }
+
+      if (!wheelTransition) {
+        const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+          : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? el.clientHeight : 1;
+        const next = el.scrollTop + event.deltaY * unit;
+        el.scrollTo({
+          top: direction > 0 ? Math.min(next, wheelLimit) : Math.max(next, wheelLimit),
+          behavior: "instant",
+        });
+      }
+
+      if (wheelTimer !== null) window.clearTimeout(wheelTimer);
+      wheelTimer = window.setTimeout(() => {
+        wheelTimer = null;
+      }, 250);
+    };
+
+    const handleTouchStart = (event: TouchEvent) => {
+      if (momentumFrame !== null) cancelAnimationFrame(momentumFrame);
+      momentumFrame = null;
+      const target = event.target instanceof Element ? event.target : null;
+      if (event.touches.length !== 1 || target?.closest("[data-scroll-lock]")) {
+        touch = null;
+        return;
+      }
+      const y = event.touches[0].clientY;
+      touch = { startY: y, lastY: y, lastTime: performance.now(), velocity: 0, direction: 0, limit: 0, min: 0, max: 0, transition: false };
+    };
+
+    const handleTouchMove = (event: TouchEvent) => {
+      if (!touch || event.touches.length !== 1) {
+        touch = null;
+        return;
+      }
+      const y = event.touches[0].clientY;
+      const distance = touch.startY - y;
+      if (touch.direction === 0) {
+        if (Math.abs(distance) < 8) return;
+        touch.direction = Math.sign(distance);
+        const bounds = getScrollLimit(touch.direction);
+        if (!bounds) {
+          touch = null;
+          return;
+        }
+        touch.limit = bounds.limit;
+        touch.transition = bounds.transition;
+        touch.min = bounds.start;
+        touch.max = bounds.end;
+      }
+
+      event.preventDefault();
+      const now = performance.now();
+      const delta = touch.lastY - y;
+      touch.velocity = Math.max(-2.5, Math.min(2.5, delta / Math.max(1, now - touch.lastTime)));
+      touch.lastY = y;
+      touch.lastTime = now;
+      if (!touch.transition) {
+        el.scrollTo({ top: Math.max(touch.min, Math.min(touch.max, el.scrollTop + delta)), behavior: "instant" });
+      }
+    };
+
+    const handleTouchEnd = (event: TouchEvent) => {
+      if (!touch) return;
+      const gesture = touch;
+      touch = null;
+      if (event.type === "touchcancel" || gesture.direction === 0) return;
+      if (gesture.transition) {
+        if (Math.abs(gesture.startY - gesture.lastY) >= 35) scrollToOffset(gesture.limit);
+        return;
+      }
+      if (performance.now() - gesture.lastTime > 100) return;
+
+      let velocity = gesture.velocity;
+      let lastTime = performance.now();
+      const coast = (now: number) => {
+        const elapsed = Math.min(now - lastTime, 32);
+        lastTime = now;
+        const top = Math.max(gesture.min, Math.min(gesture.max, el.scrollTop + velocity * elapsed));
+        el.scrollTo({ top, behavior: "instant" });
+        velocity *= Math.pow(0.94, elapsed / 16);
+        if (Math.abs(velocity) > 0.02 && top > gesture.min && top < gesture.max) {
+          momentumFrame = requestAnimationFrame(coast);
+        } else {
+          momentumFrame = null;
+        }
+      };
+      momentumFrame = requestAnimationFrame(coast);
+    };
 
     const updateScrollCue = () => {
       const remaining = el.scrollHeight - el.scrollTop - el.clientHeight;
       setCanScrollMore(remaining > 4);
     };
 
-    const snapIfCrossingBoundary = () => {
-      if (isTouching || programmaticTargetRef.current !== null) return;
-
-      const top = el.scrollTop;
-      const viewHeight = el.clientHeight;
-      const bottom = top + viewHeight;
-
-      if (top <= 2 || el.scrollHeight - bottom <= 2) return;
-
-      const sections = Array.from(el.querySelectorAll<HTMLElement>(":scope > .screen-section"));
-      const currentIndex = sections.findIndex(
-        (section) => top >= section.offsetTop && top < section.offsetTop + section.offsetHeight
-      );
-      if (currentIndex === -1 || currentIndex >= sections.length - 1) return;
-
-      const currentSection = sections[currentIndex];
-      const nextSection = sections[currentIndex + 1];
-      const boundary = currentSection.offsetTop + currentSection.offsetHeight;
-
-      // Completely inside currentSection -> do not snap while scrolling through a multi-screen section
-      if (bottom <= boundary + 2) return;
-
-      const aRestTop = Math.max(currentSection.offsetTop, boundary - viewHeight);
-      const visibleNext = bottom - boundary;
-      const visibleCurrent = boundary - top;
-      const threshold = 24;
-
-      if (direction === "down") {
-        const hadCompletedCurrent = gestureStartTop >= aRestTop - 8;
-        if (hadCompletedCurrent && visibleNext >= threshold) {
-          scrollToOffset(nextSection.offsetTop);
-        } else {
-          scrollToOffset(aRestTop);
-        }
-      } else {
-        const wasAtTopOfNext = gestureStartTop <= nextSection.offsetTop + 8;
-        if (wasAtTopOfNext && visibleCurrent >= threshold) {
-          scrollToOffset(aRestTop);
-        } else {
-          scrollToOffset(nextSection.offsetTop);
-        }
-      }
-    };
-
-    const scheduleSnap = () => {
-      if (snapTimer !== null) {
-        window.clearTimeout(snapTimer);
-      }
-      snapTimer = window.setTimeout(() => {
-        snapTimer = null;
-        snapIfCrossingBoundary();
-      }, 140);
-    };
-
-    const handleScroll = () => {
-      const currentTop = el.scrollTop;
-      if (Math.abs(currentTop - lastScrollTop) > 0.5) {
-        direction = currentTop >= lastScrollTop ? "down" : "up";
-        if (!isTouching && !wheelActive && snapTimer === null && programmaticTargetRef.current === null) {
-          gestureStartTop = lastScrollTop;
-        }
-        lastScrollTop = currentTop;
-      }
-
-      updateScrollCue();
-
-      if (programmaticTargetRef.current !== null) {
-        if (Math.abs(currentTop - programmaticTargetRef.current) <= 2) {
-          programmaticTargetRef.current = null;
-          gestureStartTop = currentTop;
-          if (programmaticTimeoutRef.current !== null) {
-            window.clearTimeout(programmaticTimeoutRef.current);
-            programmaticTimeoutRef.current = null;
-          }
-        }
-        return;
-      }
-
-      scheduleSnap();
-    };
-
-    const cancelProgrammaticOnUserInput = () => {
-      programmaticTargetRef.current = null;
-      if (programmaticTimeoutRef.current !== null) {
-        window.clearTimeout(programmaticTimeoutRef.current);
-        programmaticTimeoutRef.current = null;
-      }
-    };
-
-    const handleWheel = () => {
-      cancelProgrammaticOnUserInput();
-      if (!wheelActive) {
-        gestureStartTop = el.scrollTop;
-        wheelActive = true;
-      }
-      if (wheelTimer !== null) {
-        window.clearTimeout(wheelTimer);
-      }
-      wheelTimer = window.setTimeout(() => {
-        wheelActive = false;
-        wheelTimer = null;
-      }, 250);
-    };
-
-    const handleTouchStart = () => {
-      isTouching = true;
-      gestureStartTop = el.scrollTop;
-      cancelProgrammaticOnUserInput();
-      if (snapTimer !== null) {
-        window.clearTimeout(snapTimer);
-        snapTimer = null;
-      }
-    };
-
-    const handleTouchEnd = () => {
-      isTouching = false;
-      scheduleSnap();
-    };
-
     updateScrollCue();
-    el.addEventListener("scroll", handleScroll, { passive: true });
-    el.addEventListener("wheel", handleWheel, { passive: true });
+    el.addEventListener("scroll", updateScrollCue, { passive: true });
+    el.addEventListener("wheel", handleWheel, { passive: false });
     el.addEventListener("touchstart", handleTouchStart, { passive: true });
+    el.addEventListener("touchmove", handleTouchMove, { passive: false });
     el.addEventListener("touchend", handleTouchEnd, { passive: true });
     el.addEventListener("touchcancel", handleTouchEnd, { passive: true });
     window.addEventListener("resize", updateScrollCue);
 
     return () => {
-      if (snapTimer !== null) window.clearTimeout(snapTimer);
       if (wheelTimer !== null) window.clearTimeout(wheelTimer);
-      if (programmaticTimeoutRef.current !== null) window.clearTimeout(programmaticTimeoutRef.current);
-      el.removeEventListener("scroll", handleScroll);
+      if (momentumFrame !== null) cancelAnimationFrame(momentumFrame);
+      el.removeEventListener("scroll", updateScrollCue);
       el.removeEventListener("wheel", handleWheel);
       el.removeEventListener("touchstart", handleTouchStart);
+      el.removeEventListener("touchmove", handleTouchMove);
       el.removeEventListener("touchend", handleTouchEnd);
       el.removeEventListener("touchcancel", handleTouchEnd);
       window.removeEventListener("resize", updateScrollCue);

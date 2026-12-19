@@ -142,6 +142,7 @@ export default function RSVPSectionSimple() {
       <AnimatePresence>
         {formOpen && (
           <motion.div
+            data-scroll-lock
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -159,6 +160,7 @@ export default function RSVPSectionSimple() {
             }}
           >
             <motion.div
+              data-scrollable-dialog
               initial={{ y: 30, scale: 0.96, opacity: 0 }}
               animate={{ y: 0, scale: 1, opacity: 1 }}
               exit={{ y: 30, scale: 0.96, opacity: 0 }}
@@ -167,6 +169,7 @@ export default function RSVPSectionSimple() {
                 width: "min(420px, 100%)",
                 maxHeight: "82svh",
                 overflowY: "auto",
+                overscrollBehavior: "contain",
                 borderRadius: 24,
                 background: "#FFFDF7",
                 border: "1px solid rgba(197,165,90,0.38)",
