@@ -157,11 +157,11 @@ export default function HeroSection() {
           >
             Madhu
           </h2>
-          <p style={{ fontSize: "clamp(0.82rem, 2.5vw, 0.95rem)", color: "var(--brown)", lineHeight: 1.7 }}>
-            Daughter of Mrs. Varsha &amp; Mr. Narendra Nandwani
-          </p>
           <p style={{ fontSize: "clamp(0.76rem, 2.3vw, 0.88rem)", color: "var(--rose)", lineHeight: 1.7, marginTop: 4 }}>
             Grand Daughter of Smt. Sushila Devi &amp; Shri Shyamlal Nandwani
+          </p>
+          <p style={{ fontSize: "clamp(0.82rem, 2.5vw, 0.95rem)", color: "var(--brown)", lineHeight: 1.7 }}>
+            Daughter of Mrs. Varsha &amp; Mr. Narendra Nandwani
           </p>
 
           <p
@@ -186,11 +186,11 @@ export default function HeroSection() {
           >
             Surendra
           </h2>
-          <p style={{ fontSize: "clamp(0.82rem, 2.5vw, 0.95rem)", color: "var(--brown)", lineHeight: 1.7 }}>
-            Son of Mrs. Rekha &amp; Mr. Harish Kumar Hotwani
-          </p>
           <p style={{ fontSize: "clamp(0.76rem, 2.3vw, 0.88rem)", color: "var(--rose)", lineHeight: 1.7, marginTop: 4 }}>
             Grand Son of Late Smt Janki Devi &amp; Late Shri Lalchand Hotwani
+          </p>
+          <p style={{ fontSize: "clamp(0.82rem, 2.5vw, 0.95rem)", color: "var(--brown)", lineHeight: 1.7 }}>
+            Son of Mrs. Rekha &amp; Mr. Harish Kumar Hotwani
           </p>
 
           <p

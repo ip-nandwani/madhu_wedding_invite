@@ -28,11 +28,7 @@ export default function RSVPSectionSimple() {
         padding: "clamp(24px, 5svh, 48px) 20px max(72px, env(safe-area-inset-bottom))",
       }}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.35 }}
-        transition={{ duration: 0.8 }}
+      <div
         style={{
           width: "min(390px, 82vw)",
           maxHeight: "72svh",
@@ -41,7 +37,13 @@ export default function RSVPSectionSimple() {
           alignItems: "center",
         }}
       >
-        <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.8 }}
+          style={{ width: "100%", display: "flex", justifyContent: "center", mixBlendMode: "multiply" }}
+        >
           <div
             style={{
               width: "min(300px, 72vw)",
@@ -52,7 +54,6 @@ export default function RSVPSectionSimple() {
               overflow: "hidden",
               WebkitMaskImage: "radial-gradient(ellipse 70% 80% at center, #000 68%, transparent 100%)",
               maskImage: "radial-gradient(ellipse 70% 80% at center, #000 68%, transparent 100%)",
-              mixBlendMode: "multiply",
             }}
           >
             <Image
@@ -70,65 +71,73 @@ export default function RSVPSectionSimple() {
               }}
             />
           </div>
-        </div>
+        </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.7 }}
-          style={{
-            marginTop: "clamp(12px, 2svh, 22px)",
-            fontFamily: "var(--font-great-vibes), cursive",
-            fontSize: "clamp(1.8rem, 7vw, 2.8rem)",
-            lineHeight: 1.1,
-            color: "#7A1F2B",
-            textAlign: "center",
-          }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.8 }}
+          style={{ display: "flex", flexDirection: "column", alignItems: "center" }}
         >
-          Honor us with your presence?
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35, duration: 0.7 }}
+            style={{
+              marginTop: "clamp(12px, 2svh, 22px)",
+              fontFamily: "var(--font-great-vibes), cursive",
+              fontSize: "clamp(1.8rem, 7vw, 2.8rem)",
+              lineHeight: 1.1,
+              color: "#7A1F2B",
+              textAlign: "center",
+            }}
+          >
+            Honor us with your presence?
+          </motion.p>
 
-        <motion.button
-          type="button"
-          onClick={() => setFormOpen(true)}
-          whileHover={{ y: -2, scale: 1.02 }}
-          whileTap={{ scale: 0.96 }}
-          style={{
-            marginTop: "clamp(20px, 3svh, 30px)",
-            minWidth: 150,
-            height: 58,
-            borderRadius: 999,
-            border: "none",
-            background: "linear-gradient(135deg, #872638 0%, #5F1724 72%, #3F1018 100%)",
-            color: "#FFF9EA",
-            fontFamily: "var(--font-cinzel), serif",
-            fontSize: 16,
-            letterSpacing: 5,
-            textTransform: "uppercase",
-            cursor: "pointer",
-            boxShadow: "0 12px 32px rgba(63,16,24,0.22)",
-          }}
-        >
-          RSVP
-        </motion.button>
+          <motion.button
+            type="button"
+            onClick={() => setFormOpen(true)}
+            whileHover={{ y: -2, scale: 1.02 }}
+            whileTap={{ scale: 0.96 }}
+            style={{
+              marginTop: "clamp(20px, 3svh, 30px)",
+              minWidth: 150,
+              height: 58,
+              borderRadius: 999,
+              border: "none",
+              background: "linear-gradient(135deg, #872638 0%, #5F1724 72%, #3F1018 100%)",
+              color: "#FFF9EA",
+              fontFamily: "var(--font-cinzel), serif",
+              fontSize: 16,
+              letterSpacing: 5,
+              textTransform: "uppercase",
+              cursor: "pointer",
+              boxShadow: "0 12px 32px rgba(63,16,24,0.22)",
+            }}
+          >
+            RSVP
+          </motion.button>
 
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.55, duration: 0.7 }}
-          style={{
-            marginTop: 20,
-            fontFamily: "var(--font-cinzel), serif",
-            fontSize: "clamp(0.72rem, 2.3vw, 0.88rem)",
-            color: "#7A1F2B",
-            letterSpacing: 1,
-            textAlign: "center",
-            lineHeight: 1.5,
-          }}
-        >
-          Best compliments from: Surendra, Madhu and family
-        </motion.p>
-      </motion.div>
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.55, duration: 0.7 }}
+            style={{
+              marginTop: 20,
+              fontFamily: "var(--font-cinzel), serif",
+              fontSize: "clamp(0.72rem, 2.3vw, 0.88rem)",
+              color: "#7A1F2B",
+              letterSpacing: 1,
+              textAlign: "center",
+              lineHeight: 1.5,
+            }}
+          >
+            Best compliments from: Surendra, Madhu and family
+          </motion.p>
+        </motion.div>
+      </div>
 
       <AnimatePresence>
         {formOpen && (

@@ -121,6 +121,7 @@ type DayData = {
   label: string;
   date: string;
   city?: string;
+  directionsUrl?: string;
   events: EventData[];
   isRestDay?: boolean;
   restMessage?: string;
@@ -131,6 +132,7 @@ const DAYS: DayData[] = [
     label: "",
     date: "Monday, 28th December 2026",
     city: "Bhandari Farms & Resort",
+    directionsUrl: "https://maps.app.goo.gl/DrUDgMZxAEhxD5ZR6",
     events: [
       {
         time: "12:00 PM onwards",
@@ -159,19 +161,20 @@ const DAYS: DayData[] = [
     label: "",
     date: "Tuesday, 29th December 2026",
     city: "Bhandari Farms & Resort",
+    directionsUrl: "https://maps.app.goo.gl/DrUDgMZxAEhxD5ZR6",
     events: [
       {
         time: "2:00 PM",
         name: "Mangal Phere - Wedding Ceremony",
         description: "With sacred traditions and divine blessings, two souls unite for a lifetime of love",
-        venue: "Bhandari Farms & Resort",
+        venue: "Utsav Hall, Bhandari Farms & Resort",
         icon: <MandapIcon />,
       },
       {
         time: "8:30 PM onwards",
         name: "Sneh Milan - The Grand Reception",
         description: "An evening of love, laughter and togetherness, celebrating the beautiful beginning of forever",
-        venue: "The Grand Onex, Bhandari Farms & Resort",
+        venue: "The Grand Onyx, Bhandari Farms & Resort",
         icon: <ReceptionIcon />,
       },
     ],
@@ -306,23 +309,43 @@ function DayHeader({ day }: { day: DayData }) {
         {day.date}
       </h3>
       {day.city && (
-        <span
-          style={{
-            display: "inline-block",
-            padding: "6px 20px",
-            borderRadius: 999,
-            background: "rgba(197, 165, 90, 0.08)",
-            border: "1px solid rgba(197, 165, 90, 0.2)",
-            fontFamily: "var(--font-poppins), sans-serif",
-            fontSize: "0.7rem",
-            fontWeight: 500,
-            letterSpacing: 2,
-            textTransform: "uppercase",
-            color: "var(--gold)",
-          }}
-        >
-          {day.city}
-        </span>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 6 }}>
+          <span
+            style={{
+              padding: "6px 8px",
+              borderRadius: 999,
+              background: "rgba(197, 165, 90, 0.08)",
+              border: "1px solid rgba(197, 165, 90, 0.2)",
+              fontFamily: "var(--font-poppins), sans-serif",
+              fontSize: "0.6rem",
+              fontWeight: 500,
+              letterSpacing: 0.4,
+              textTransform: "uppercase",
+              color: "var(--gold)",
+            }}
+          >
+            {day.city}
+          </span>
+          {day.directionsUrl && (
+            <a
+              href={day.directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 4,
+                fontFamily: "var(--font-poppins), sans-serif",
+                fontSize: "0.68rem",
+                color: "var(--brown)",
+                textUnderlineOffset: 3,
+              }}
+            >
+              <span aria-hidden="true" style={{ display: "flex" }}><MapPinMini /></span>
+              Get Directions
+            </a>
+          )}
+        </div>
       )}
     </motion.div>
   );

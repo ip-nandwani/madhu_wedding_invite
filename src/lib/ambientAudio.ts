@@ -13,10 +13,12 @@ declare global {
           events: {
             onReady: (event: { target: YouTubePlayer }) => void;
             onStateChange: (event: { data: number }) => void;
+            onAutoplayBlocked: () => void;
+            onError: (event: { data: number }) => void;
           };
         }
       ) => YouTubePlayer;
-      PlayerState: { ENDED: number };
+      PlayerState: { ENDED: number; PLAYING: number; PAUSED: number };
     };
     onYouTubeIframeAPIReady?: () => void;
   }
@@ -33,6 +35,7 @@ let player: YouTubePlayer | null = null;
 let isPlaying = false;
 let playerReady = false;
 let pendingStart = false;
+let apiPromise: Promise<void> | null = null;
 const listeners = new Set<AudioListener>();
 
 function notify() {
@@ -41,8 +44,9 @@ function notify() {
 
 function loadYouTubeApi(): Promise<void> {
   if (window.YT?.Player) return Promise.resolve();
+  if (apiPromise) return apiPromise;
 
-  return new Promise((resolve) => {
+  apiPromise = new Promise((resolve, reject) => {
     const previousReady = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = () => {
       previousReady?.();
@@ -52,9 +56,14 @@ function loadYouTubeApi(): Promise<void> {
     if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
       const script = document.createElement("script");
       script.src = "https://www.youtube.com/iframe_api";
+      script.onerror = () => {
+        script.remove();
+        reject(new Error("Could not load the YouTube player API."));
+      };
       document.body.appendChild(script);
     }
   });
+  return apiPromise;
 }
 
 function createHiddenPlayer() {
@@ -94,32 +103,56 @@ function createHiddenPlayer() {
         event.target.setVolume(70);
         if (pendingStart) {
           pendingStart = false;
-          void startAmbientAudio();
+          startAmbientAudio();
         }
       },
       onStateChange: (event) => {
         if (event.data === window.YT?.PlayerState.ENDED) {
           player?.playVideo();
+        } else if (event.data === window.YT?.PlayerState.PLAYING) {
+          isPlaying = true;
+          notify();
+        } else if (event.data === window.YT?.PlayerState.PAUSED) {
+          isPlaying = false;
+          notify();
         }
+      },
+      onAutoplayBlocked: () => {
+        isPlaying = false;
+        notify();
+        console.warn("Background music was blocked by the browser. Tap the audio button to play.");
+      },
+      onError: (event) => {
+        isPlaying = false;
+        notify();
+        console.error("YouTube background music failed:", event.data);
       },
     },
   });
 }
 
-export async function startAmbientAudio() {
+export function prepareAmbientAudio() {
+  if (player) return;
+  void loadYouTubeApi().then(createHiddenPlayer).catch((error: unknown) => {
+    apiPromise = null;
+    pendingStart = false;
+    console.error("Could not prepare background music:", error);
+  });
+}
+
+export function startAmbientAudio() {
+  if (isPlaying) return;
   if (!playerReady) {
     pendingStart = true;
-    await loadYouTubeApi();
-    createHiddenPlayer();
+    prepareAmbientAudio();
     return;
   }
 
   player?.playVideo();
-  isPlaying = true;
-  notify();
 }
 
 export function stopAmbientAudio() {
+  pendingStart = false;
   player?.pauseVideo();
   isPlaying = false;
   notify();
@@ -127,7 +160,7 @@ export function stopAmbientAudio() {
 
 export function toggleAmbientAudio() {
   if (isPlaying) stopAmbientAudio();
-  else void startAmbientAudio();
+  else startAmbientAudio();
 }
 
 export function subscribeAmbientAudio(listener: AudioListener) {
