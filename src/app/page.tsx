@@ -137,7 +137,7 @@ export default function Home() {
     let wheelDirection = 0;
     let wheelLimit = 0;
     let wheelTransition = false;
-    let wheelStartedAt = 0;
+    let wheelDeltas: number[] = [];
     let openingWheelUntil = dismissedByWheelRef.current ? performance.now() + 250 : 0;
     let touch: {
       startY: number;
@@ -196,16 +196,25 @@ export default function Home() {
       if (momentumFrame !== null) cancelAnimationFrame(momentumFrame);
       momentumFrame = null;
       const direction = Math.sign(event.deltaY);
-      const reachedLimit = Math.abs(el.scrollTop - wheelLimit) <= 2;
-      if (wheelTimer === null || direction !== wheelDirection || (reachedLimit && now - wheelStartedAt >= 800)) {
+      const magnitude = Math.abs(event.deltaY);
+      const recentPeak = Math.max(0, ...wheelDeltas);
+      // A new swipe rises above the preceding momentum; elapsed time alone must not unlock a boundary.
+      const freshSwipe = wheelDeltas.length === 3
+        && magnitude >= 8
+        && magnitude >= recentPeak * 1.6
+        && magnitude - recentPeak >= 6
+        && Math.abs(el.scrollTop - wheelLimit) <= 2;
+      if (wheelTimer === null || direction !== wheelDirection || freshSwipe) {
         const bounds = getScrollLimit(direction);
         if (!bounds) return;
         wheelTransition = bounds.transition;
         wheelDirection = direction;
         wheelLimit = bounds.limit;
-        wheelStartedAt = now;
+        wheelDeltas = [];
         if (wheelTransition) scrollToOffset(wheelLimit);
       }
+      wheelDeltas.push(magnitude);
+      if (wheelDeltas.length > 3) wheelDeltas.shift();
 
       if (!wheelTransition) {
         const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
